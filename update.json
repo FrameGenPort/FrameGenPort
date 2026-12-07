@@ -1,0 +1,28 @@
+{
+  "channel": "stable",
+  "delta": {
+    "fromVersion": "1.0.2",
+    "sha256": "eed49d8eba3f1343b143beddaf51356e9a6adc2285b8b571f5d191498e6055f6",
+    "size": 5349801,
+    "url": "https://frameport.app/downloads/FRAMEPORT-1.0.2-to-1.0.3.fpdelta"
+  },
+  "deltas": [
+    {
+      "fromVersion": "1.0.2",
+      "sha256": "eed49d8eba3f1343b143beddaf51356e9a6adc2285b8b571f5d191498e6055f6",
+      "size": 5349801,
+      "url": "https://frameport.app/downloads/FRAMEPORT-1.0.2-to-1.0.3.fpdelta"
+    }
+  ],
+  "installer": {
+    "sha256": "6c199b854583aa6f57009ec932806e0f1890bd4369f14076d98d31aa9b814891",
+    "size": 305534964,
+    "url": "https://frameport.app/downloads/FRAMEPORT-1.0.3-win64-AMD-Setup.exe"
+  },
+  "product": "FRAMEPORT",
+  "publishedAt": "2026-12-07T07:55:46Z",
+  "releaseNotes": "FRAMEPORT 1.0.3: Manual FSR 4 ML 2x Transport parity with upstream Veyra 2.2.4 (120 FPS output, 12.5 ms software latency, zero 30-in-60 dedup collapse), preserves Flow MFG 4x / Auto 120 separately, fixes FG preset persistence, and flushes engine logs cleanly on exit.",
+  "schemaVersion": 1,
+  "signature": "R9EJHtxgikP4r2B2NMYFSDPlI3OwLg8g8VBwg4scIWPK/LmrH4l6vONZ97GRlpIBdJj0CSe5TW/i3l2ZcFAoDQ==",
+  "version": "1.0.3"
+}

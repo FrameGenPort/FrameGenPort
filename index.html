@@ -1,0 +1,545 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="black">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRAMEPORT — Native DirectX 12 Real-Time GPU Video Enhancement</title>
+  <meta name="description" content="Native Windows 11 x64 DirectX 12 real-time GPU video enhancement studio built exclusively for AMD Radeon (RX 6000 / 7000 / 9000)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FRAMEPORT — Native DirectX 12 Real-Time GPU Video Enhancement" />
+  <meta property="og:description" content="Real-time FidelityFX FSR 4.1.2 ML upscaling, 2x frame generation, custom colour presets, OBS Clean Stream Output, and signed in-app updates for Windows 11 x64 AMD Radeon." />
+  <meta property="og:image" content="media/frameport-studio-screenshot.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FRAMEPORT 1.0.3 — Windows 11 DirectX 12 Video Studio" />
+  <meta name="twitter:description" content="Built exclusively for AMD Radeon RX 6000 / 7000 / 9000. Native DirectX 12 capture, FSR 4 ML, OBS Clean Capture Output, and signed auto-updates." />
+  <link rel="icon" href="assets/frameport.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Skip Link for WCAG AA Accessibility -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Top Studio Bar -->
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <a href="#" class="brand-lockup" aria-label="FRAMEPORT Home">
+        <img src="assets/frameport-mark-white.svg" alt="" class="brand-mark brand-mark-dark" width="28" height="28" />
+        <img src="assets/frameport-mark-black.svg" alt="" class="brand-mark brand-mark-light" width="28" height="28" />
+        <span class="brand-wordmark">FRAMEPORT</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#showcase">Showcase</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#verification">Hardware</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="cmdPaletteBtn" class="btn-icon-text" type="button" title="Open Command Palette (Ctrl+K)" aria-label="Open Command Palette">
+          <span class="mono-key">Ctrl+K</span>
+        </button>
+        <button id="themeToggle" class="btn-outline" type="button" aria-label="Toggle Black or White theme">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="themeLabel">Black Theme</span>
+        </button>
+        <a href="#download" class="btn-primary">Download v1.0.3</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta">
+          <span class="status-pill">
+            <span class="dot-pulsing" aria-hidden="true"></span>
+            WINDOWS 11 x64 · DIRECTX 12 · AMD RADEON RX 6000 / 7000 / 9000
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          Real-Time GPU Video Enhancement.<br />
+          Built Exclusively for AMD Radeon.
+        </h1>
+
+        <p class="hero-subtitle">
+          A native DirectX 12 studio workspace for live capture cards, file playback, and desktop capture.
+          Upscale with FidelityFX FSR, denoise in compute, grade with 33³ 3D LUTs, and record via AMF — all in a strict Black &amp; White studio interface.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#download" class="btn-primary btn-lg">Download FRAMEPORT 1.0.3</a>
+          <a href="#showcase" class="btn-outline btn-lg">Watch Live Demo &amp; Screenshot</a>
+        </div>
+
+        <!-- Real Capture Showcase (Highest Native Resolution) -->
+        <section id="showcase" class="showcase-block" aria-label="FRAMEPORT Real Capture Showcase">
+          <div class="showcase-header">
+            <div class="showcase-tabs" role="tablist" aria-label="Showcase Media">
+              <button class="showcase-tab active" data-media="video" role="tab" aria-selected="true" type="button">
+                <span class="dot-pulsing" aria-hidden="true"></span>
+                Live Demo Video
+              </button>
+              <button class="showcase-tab" data-media="screenshot" role="tab" aria-selected="false" type="button">
+                Studio Screenshot (Native)
+              </button>
+            </div>
+            <div class="showcase-actions">
+              <span class="mono-muted" id="mediaMetaLabel">Native Resolution · USB3.0 Capture + Enhance</span>
+              <button id="lightboxBtn" class="btn-outline btn-sm" type="button" hidden>Inspect Full Resolution</button>
+            </div>
+          </div>
+
+          <div class="showcase-stage">
+            <div id="showcaseVideoWrap" class="showcase-pane">
+              <video id="demoVideo" class="showcase-media" controls playsinline preload="metadata" poster="media/frameport-studio-screenshot.jpg">
+                <source src="media/frameport-demo.mov" type="video/mp4" />
+                <source src="media/frameport-demo.mov" type="video/quicktime" />
+                Your browser does not support inline .mov playback. <a href="media/frameport-demo.mov" download>Download demo video</a>.
+              </video>
+            </div>
+            <div id="showcaseImageWrap" class="showcase-pane" hidden>
+              <img id="studioScreenshot" class="showcase-media showcase-img" src="media/frameport-studio-screenshot.jpg" alt="FRAMEPORT running live USB3.0 capture at 120 FPS on AMD Radeon RX 9070 XT" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive Studio Workspace Preview -->
+        <div id="workspace" class="studio-frame" aria-label="Interactive FRAMEPORT Studio Workspace Preview">
+          <div class="studio-titlebar">
+            <div class="studio-titlebar-left">
+              <img src="assets/frameport-mark-white.svg" alt="" class="studio-mini-mark brand-mark-dark" width="16" height="16" />
+              <img src="assets/frameport-mark-black.svg" alt="" class="studio-mini-mark brand-mark-light" width="16" height="16" />
+              <span class="studio-app-name">FRAMEPORT</span>
+              <span class="studio-divider">|</span>
+              <span class="studio-source-pill">
+                <span class="dot-pulsing" aria-hidden="true"></span>
+                USB3.0 Video · YUY2 1920×1080 @ 60.00 fps (BT709/SDR)
+              </span>
+            </div>
+            <div class="studio-titlebar-right">
+              <span class="mono-badge" title="Interactive HTML5 browser simulation of the native DirectX 12 desktop interface">BROWSER SIMULATION</span>
+              <span class="mono-badge">D3D12 · RX 9070 XT</span>
+              <button id="peekBtn" class="btn-peek" type="button" title="Hold B or click to peek Raw input">Hold [B] Peek Raw</button>
+            </div>
+          </div>
+
+          <div class="studio-body">
+            <!-- Viewport Canvas with A/B Split -->
+            <div class="studio-viewport" id="studioViewport">
+              <canvas id="previewCanvas" width="960" height="540" aria-label="Interactive Raw vs Enhanced video comparison canvas"></canvas>
+
+              <div class="split-line" id="splitLine" style="left: 52%;">
+                <div class="split-handle" id="splitHandle" role="slider" tabindex="0" aria-label="A/B Comparison Split" aria-valuemin="5" aria-valuemax="95" aria-valuenow="52">
+                  <span>‹ ›</span>
+                </div>
+              </div>
+
+              <div class="viewport-label viewport-label-left">RAW · 1080p60 YUY2</div>
+              <div class="viewport-label viewport-label-right" id="enhancedLabel">ENHANCED · 4K FSR + NR + LUT</div>
+
+              <!-- On-Screen Performance HUD -->
+              <div class="perf-hud" id="perfHud">
+                <div class="hud-row"><span>GPU</span><strong id="hudGpu">RX 9070 XT</strong></div>
+                <div class="hud-row"><span>PASS</span><strong id="hudPass">1.42 ms</strong></div>
+                <div class="hud-row"><span>OUT</span><strong id="hudOut">3840×2160 @ 60</strong></div>
+              </div>
+            </div>
+
+            <!-- Right Inspector Rail -->
+            <aside class="studio-inspector" aria-label="Studio Inspector Controls">
+              <div class="inspector-header">
+                <span>ENHANCE GRAPH</span>
+                <span class="mono-muted" id="totalCostLabel">1.42 ms</span>
+              </div>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">FidelityFX FSR SR</div>
+                  <div class="toggle-sub">Auto → 4K · Balanced</div>
+                </div>
+                <input type="checkbox" id="toggleFsr" checked />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Motion-Adaptive NR</div>
+                  <div class="toggle-sub">Sobel edge-preserving</div>
+                </div>
+                <input type="checkbox" id="toggleNr" checked />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Adaptive Sharpen</div>
+                  <div class="toggle-sub">Post-SR contrast</div>
+                </div>
+                <input type="checkbox" id="toggleSharpen" checked />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">Custom Colour &amp; 3D LUT</div>
+                  <div class="toggle-sub">33³ .cube · Preset Profile</div>
+                </div>
+                <input type="checkbox" id="toggleLut" checked />
+              </label>
+
+              <label class="toggle-row">
+                <div>
+                  <div class="toggle-title">
+                    FSR 4 ML / AMD FRC FG
+                    <span class="exp-badge">2×</span>
+                  </div>
+                  <div class="toggle-sub">30-in-60 Cadence · 2×</div>
+                </div>
+                <input type="checkbox" id="toggleFg" />
+              </label>
+
+              <div class="inspector-divider"></div>
+
+              <div class="telemetry-mini">
+                <div class="telemetry-head">PER-PASS TIMINGS</div>
+                <div class="telemetry-line"><span>Chroma Catmull-Rom</span><span id="timeChroma">0.11 ms</span></div>
+                <div class="telemetry-line"><span>Motion-Adaptive NR</span><span id="timeNr">0.34 ms</span></div>
+                <div class="telemetry-line"><span>FidelityFX FSR SR</span><span id="timeFsr">0.78 ms</span></div>
+                <div class="telemetry-line"><span>33³ 3D LUT</span><span id="timeLut">0.062 ms</span></div>
+                <div class="telemetry-line"><span>Optical Flow FG</span><span id="timeFg">OFF</span></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture & Render Pipeline -->
+    <section id="pipeline" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">ARCHITECTURE</span>
+          <h2>One Studio Workspace. Zero-Copy D3D12 Pipeline.</h2>
+          <p>Click any stage in the render graph to inspect its implementation and verified GPU timings.</p>
+        </div>
+
+        <div class="pipeline-track" role="tablist" aria-label="Render Pipeline Stages">
+          <button class="pipeline-node active" data-stage="source" role="tab" aria-selected="true" type="button">
+            <span class="node-step">01</span>
+            <span class="node-name">FrameSource</span>
+            <span class="node-meta">MF Async / FFmpeg / DXGI</span>
+          </button>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <button class="pipeline-node" data-stage="preprocess" role="tab" aria-selected="false" type="button">
+            <span class="node-step">02</span>
+            <span class="node-name">Chroma &amp; NR</span>
+            <span class="node-meta">Catmull-Rom + Sobel NR</span>
+          </button>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <button class="pipeline-node" data-stage="fsr" role="tab" aria-selected="false" type="button">
+            <span class="node-step">03</span>
+            <span class="node-name">FidelityFX FSR</span>
+            <span class="node-meta">ffx-api DX12 Upscaler</span>
+          </button>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <button class="pipeline-node" data-stage="colour" role="tab" aria-selected="false" type="button">
+            <span class="node-step">04</span>
+            <span class="node-name">Colour &amp; LUT</span>
+            <span class="node-meta">Gamma 2.2 · 33³ .cube</span>
+          </button>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <button class="pipeline-node" data-stage="fg" role="tab" aria-selected="false" type="button">
+            <span class="node-step">05</span>
+            <span class="node-name">Optical Flow FG</span>
+            <span class="node-meta">Async Compute [EXP]</span>
+          </button>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <button class="pipeline-node" data-stage="swapchain" role="tab" aria-selected="false" type="button">
+            <span class="node-step">06</span>
+            <span class="node-name">D3D12 Swapchain</span>
+            <span class="node-meta">HWND Sync · Lanczos-3</span>
+          </button>
+        </div>
+
+        <div class="pipeline-detail" id="pipelineDetail" role="tabpanel">
+          <div class="detail-main">
+            <h3 id="stageTitle">01 · FrameSource — Native Capture, File &amp; Desktop</h3>
+            <p id="stageDesc">
+              Media Foundation async capture ranks native uncompressed formats ahead of card-scaled modes (e.g. USB3.0 Video YUY2 1920×1080 @ 60.00 fps BT709/SDR/Limited ranked #0), paired with WASAPI 48 kHz stereo audio passthrough, FFmpeg D3D11VA file playback, and DXGI Desktop Duplication.
+            </p>
+          </div>
+          <div class="detail-specs" id="stageSpecs">
+            <div class="spec-item"><span>CAPTURE FORMAT</span><strong>YUY2 / NV12 / P010</strong></div>
+            <div class="spec-item"><span>AUDIO SYNC</span><strong>-200 .. +500 ms</strong></div>
+            <div class="spec-item"><span>AUTO-RECONNECT</span><strong>Up to 5 Retries</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section id="capabilities" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">CAPABILITIES</span>
+          <h2>Engineered for Capture, Playback &amp; Low-Latency Play.</h2>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-head">
+              <h3>FidelityFX Super Resolution</h3>
+              <span class="mono-tag">ffx-api DX12</span>
+            </div>
+            <p>
+              Official AMD <code>amd_fidelityfx_upscaler_dx12.dll</code> (FSR 4.1.2 ML / FSR 3.1.6) scaling to Auto, 2K, 4K, 5K, or 8K, paired with Sobel edge-preserving temporal denoising and post-SR Adaptive Sharpening.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>2× Frame Generation &amp; Pacing</h3>
+              <span class="mono-tag">FSR 4 ML · FRC</span>
+            </div>
+            <p>
+              Selectable FSR 4 ML, FSR 3.1, or AMD FRC 2× interpolation with <code>0.74 ms</code> Optical Flow, automatic <code>30-in-60</code> duplicate detection, VRR-aware pacing, and verified <code>114–117 FPS</code> 1% lows.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>Game Low-Latency Mode</h3>
+              <span class="mono-tag">ADLX Anti-Lag</span>
+            </div>
+            <p>
+              Opts out of Windows 11 EcoQoS throttling, promotes process priority + MMCSS scheduling, enables <code>IADLX3DAntiLag</code>, and logs per-frame CSV traces via <code>Ctrl+Shift+R</code>.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>Custom Colour Presets &amp; LUTs</h3>
+              <span class="mono-tag">0.062 ms</span>
+            </div>
+            <p>
+              RGB Range, YUV Matrix, and SDR Output Curve overrides alongside Gamma 2.2 neutral identity, custom user colour presets (Save, Import/Export), 33³ <code>.cube</code> LUTs, and Calibration Wizard.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>OBS Clean Stream &amp; Updates</h3>
+              <span class="mono-tag">Ed25519 · DX12</span>
+            </div>
+            <p>
+              Full DX12 fullscreen OBS compatibility plus an optional zero-overlay <code>FRAMEPORT Clean Capture Output</code> window, paired with Ed25519-signed incremental in-app updates.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h3>Instant Replay &amp; AMF Record</h3>
+              <span class="mono-tag">F7 · F8</span>
+            </div>
+            <p>
+              Encoded GOP packet ring buffer (<code>Save 30s</code> to valid <code>.mp4</code>), lossless <code>F7</code> PNG screenshots, <code>F8</code> AMF HEVC/H.264/AV1 recording with synced 48 kHz AAC, and offline batch export queue.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware Verification Matrix -->
+    <section id="verification" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">VERIFIED HARDWARE</span>
+          <h2>Tested on AMD Radeon RX 9070 XT.</h2>
+          <p>Strict status discipline: every subsystem reports its exact hardware-verified state without color.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>Status</th>
+                <th>Verified Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>D3D12 Swapchain &amp; Multi-GPU</strong></td>
+                <td><span class="status-cell"><span class="dot-pulsing" aria-hidden="true"></span> Working</span></td>
+                <td>RX 9070 XT selected as Compute; iGPU classified <code>iGPU-NonCompute</code>; Lanczos-3 / Bicubic / Bilinear scaling</td>
+              </tr>
+              <tr>
+                <td><strong>USB3.0 Capture &amp; Audio</strong></td>
+                <td><span class="status-cell"><span class="dot-pulsing" aria-hidden="true"></span> Working</span></td>
+                <td><code>YUY2 1920×1080 @ 60.00 fps</code> ranked #0 native; Denoiser ≥ 30% temporal NR with ≤ 5% edge loss</td>
+              </tr>
+              <tr>
+                <td><strong>FSR Super Resolution &amp; Colour</strong></td>
+                <td><span class="status-cell"><span class="dot-pulsing" aria-hidden="true"></span> Working</span></td>
+                <td>FSR 4.1.2 ML / 3.1.6 via <code>ffx-api</code>; Custom Colour Presets, RGB/YUV/SDR Curve controls &amp; 33³ <code>.cube</code> LUTs</td>
+              </tr>
+              <tr>
+                <td><strong>2× Frame Generation &amp; Pacing</strong></td>
+                <td><span class="status-cell"><span class="dot-pulsing" aria-hidden="true"></span> Working</span></td>
+                <td>FSR 4 ML &amp; AMD FRC 2× with <code>0.74 ms</code> Optical Flow, <code>30-in-60</code> dedup &amp; <code>114–117 FPS</code> 1% low on RX 9070 XT</td>
+              </tr>
+              <tr>
+                <td><strong>OBS Capture &amp; Auto-Updater</strong></td>
+                <td><span class="status-cell"><span class="dot-pulsing" aria-hidden="true"></span> Working</span></td>
+                <td>Fullscreen OBS Game/Window capture + Clean Stream Output window; Ed25519 signed manifest &amp; LZMS delta updater</td>
+              </tr>
+              <tr>
+                <td><strong>DirectML ONNX Models</strong></td>
+                <td><span class="status-cell"><span class="mono-tag">NEEDS-MODEL</span></span></td>
+                <td><code>onnxruntime.dll</code> session loader &amp; SHA-256 verification working; user supplies open <code>.onnx</code> weights</td>
+              </tr>
+              <tr>
+                <td><strong>Virtual Camera Output</strong></td>
+                <td><span class="status-cell"><span class="dot-hollow" aria-hidden="true"></span> Not Available</span></td>
+                <td>Explicitly disabled in UI until virtual camera driver is installed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keyboard Shortcuts -->
+    <section id="shortcuts" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">WORKFLOW</span>
+          <h2>Keyboard-First Studio Control.</h2>
+          <p>Every action is one keystroke away — or searchable from anywhere with <code>Ctrl+K</code>.</p>
+        </div>
+
+        <div class="shortcut-grid">
+          <div class="shortcut-item"><kbd>F11</kbd><span>Enter / Exit borderless Fullscreen</span></div>
+          <div class="shortcut-item"><kbd>B (Hold)</kbd><span>Peek Original (Raw) vs Enhanced</span></div>
+          <div class="shortcut-item"><kbd>F7</kbd><span>Save PNG Screenshot</span></div>
+          <div class="shortcut-item"><kbd>F8</kbd><span>Start / Stop AMF Recording</span></div>
+          <div class="shortcut-item"><kbd>Ctrl+K</kbd><span>Open searchable Command Palette</span></div>
+          <div class="shortcut-item"><kbd>?</kbd><span>Open Shortcut Cheat Sheet</span></div>
+          <div class="shortcut-item"><kbd>Ctrl+Shift+O</kbd><span>Toggle on-screen Performance HUD</span></div>
+          <div class="shortcut-item"><kbd>Ctrl+Shift+R</kbd><span>Record 20s per-frame trace CSV</span></div>
+          <div class="shortcut-item"><kbd>Ctrl+Shift+D</kbd><span>Open Signal &amp; GPU Diagnostics</span></div>
+          <div class="shortcut-item"><kbd>Ctrl+L</kbd><span>Lock / Unlock Inspector controls</span></div>
+          <div class="shortcut-item"><kbd>Home</kbd><span>Toggle Game Mode pass-through</span></div>
+          <div class="shortcut-item"><kbd>Shift + Drag</kbd><span>10× fine precision slider adjustment</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">DISTRIBUTION</span>
+          <h2>Get FRAMEPORT v1.0.3 for Windows 11.</h2>
+          <p>Available as a per-user Windows Installer or zero-install Portable ZIP. Licensed under GPL-3.0-only.</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-card download-card-primary">
+            <div class="download-top">
+              <span class="mono-tag">RECOMMENDED</span>
+              <span class="mono-muted">win64 · AMD</span>
+            </div>
+            <h3>Windows Per-User Installer</h3>
+            <p class="mono-file">FRAMEPORT-1.0.3-win64-AMD-Setup.exe</p>
+            <p class="download-desc">
+              Clean per-user setup with Start Menu integration, monochrome installer wizard, signed updater helper, and preserved settings across upgrades.
+            </p>
+            <p class="mono-muted" id="setupMetaLabel">Size: 291.4 MB · SHA-256: <code>6c199b854583aa6f57009ec932806e0f1890bd4369f14076d98d31aa9b814891</code></p>
+            <a href="downloads/FRAMEPORT-1.0.3-win64-AMD-Setup.exe" class="btn-primary btn-full" download>Download Setup.exe</a>
+          </div>
+
+          <div class="download-card">
+            <div class="download-top">
+              <span class="mono-tag">PORTABLE</span>
+              <span class="mono-muted">win64 · AMD</span>
+            </div>
+            <h3>Portable Archive</h3>
+            <p class="mono-file">FRAMEPORT-win64-AMD-portable.zip</p>
+            <p class="download-desc">
+              Extract anywhere and run <code>frameport.exe</code>. Stores logs and settings locally in <code>runtime_local/</code>. Supports <code>--safe-mode</code>.
+            </p>
+            <p class="mono-muted" id="zipMetaLabel">Size: 489.0 MB · SHA-256: <code>7075898b91ce1ec5577b9d66e4e9005bdbec578520cc49011cfc2f2633bc2c74</code></p>
+            <a href="downloads/FRAMEPORT-win64-AMD-portable.zip" class="btn-outline btn-full" download>Download Portable .zip</a>
+          </div>
+        </div>
+
+        <div class="requirements-bar">
+          <div><strong>OS:</strong> Windows 11 x64</div>
+          <div><strong>GPU:</strong> AMD Radeon RX 6000 / 7000 / 9000</div>
+          <div><strong>API:</strong> DirectX 12 + Qt 6.8 Quick</div>
+          <div><strong>CLI:</strong> <code>frameport.exe --safe-mode</code></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/frameport-mark-white.svg" alt="" class="brand-mark brand-mark-dark" width="22" height="22" />
+        <img src="assets/frameport-mark-black.svg" alt="" class="brand-mark brand-mark-light" width="22" height="22" />
+        <span class="brand-wordmark">FRAMEPORT</span>
+      </div>
+      <div class="footer-meta">
+        <span>GPL-3.0-only · AGPL-3.0-or-later (isolated PS5 module)</span>
+        <span>·</span>
+        <a href="LICENSE.txt">License (GPL-3.0)</a>
+        <a href="THIRD_PARTY_NOTICES.md">Third-Party Notices</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Command Palette Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmdModal" hidden>
+    <div class="cmd-palette" role="dialog" aria-modal="true" aria-labelledby="cmdTitle">
+      <div class="cmd-input-wrap">
+        <span class="mono-muted" id="cmdTitle">›</span>
+        <input id="cmdInput" type="text" placeholder="Type a command or jump to section..." autocomplete="off" />
+        <button id="cmdClose" class="btn-icon-text" type="button"><kbd>Esc</kbd></button>
+      </div>
+      <ul class="cmd-list" id="cmdList">
+        <li data-action="theme"><button type="button"><span>Switch Black / White Theme</span><kbd>Theme</kbd></button></li>
+        <li data-action="peek"><button type="button"><span>Toggle Raw / Enhanced Peek</span><kbd>B</kbd></button></li>
+        <li data-action="goto" data-target="#workspace"><button type="button"><span>Jump to Interactive Studio Workspace</span><kbd>01</kbd></button></li>
+        <li data-action="goto" data-target="#pipeline"><button type="button"><span>Jump to D3D12 Render Pipeline</span><kbd>02</kbd></button></li>
+        <li data-action="goto" data-target="#verification"><button type="button"><span>Jump to Hardware Verification Matrix</span><kbd>03</kbd></button></li>
+        <li data-action="goto" data-target="#download"><button type="button"><span>Jump to Download v1.0.2</span><kbd>04</kbd></button></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Full-Resolution Image Lightbox -->
+  <div class="lightbox-backdrop" id="lightboxModal" hidden>
+    <div class="lightbox-toolbar">
+      <span class="mono-badge" id="lightboxRes">Native Resolution</span>
+      <div class="lightbox-btns">
+        <a href="media/frameport-studio-screenshot.jpg" target="_blank" rel="noopener" class="btn-outline btn-sm">Open Original File</a>
+        <button id="lightboxClose" class="btn-primary btn-sm" type="button">Close [Esc]</button>
+      </div>
+    </div>
+    <div class="lightbox-scroll">
+      <img src="media/frameport-studio-screenshot.jpg" alt="FRAMEPORT full-resolution studio screenshot" id="lightboxImg" />
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
